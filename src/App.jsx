@@ -1,23 +1,16 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
+import Nav from './components/Nav';
 import Hero from './components/Hero';
-import Popup from './components/Popup';
-import Footer from './components/Footer';
+import Investments from './components/Investments';
+import Contact from './components/Contact';
 
-const App = () => {
-  const [isPopupOpen, setIsPopupOpen] = useState(false);
-
-  useEffect(() => {
-    // Replicate fade-in effect from original script
-    document.body.classList.add('page-loaded');
-  }, []);
-
-  return (
-    <>
-      <Hero onContactClick={() => setIsPopupOpen(true)} />
-      {isPopupOpen && <Popup onClose={() => setIsPopupOpen(false)} />}
-      <Footer />
-    </>
-  );
-};
+const App = () => (
+  <>
+    <Nav />
+    <Hero />
+    <Investments />
+    <Contact />
+  </>
+);
 
 export default App; 
