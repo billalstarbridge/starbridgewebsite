@@ -41,15 +41,14 @@ body {
   padding: var(--space-md) var(--space-lg);
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
 }
 
-.nav-wordmark {
-  font-family: 'Playfair Display', serif;
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--color-text);
-  letter-spacing: -0.01em;
+.nav-logo {
+  height: 68px;
+  width: auto;
+  display: block;
+  mix-blend-mode: multiply;
 }
 
 .nav-email {
@@ -72,14 +71,27 @@ body {
   flex: 1;
   min-height: 0;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
+  padding-top: var(--space-md);
 }
 
 .hero-inner {
   max-width: 720px;
   width: 100%;
   padding: 0 var(--space-md);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-logo {
+  height: 280px;
+  width: auto;
+  display: block;
+  mix-blend-mode: multiply;
+  margin-bottom: -3.5rem;
 }
 
 .hero-headline {
@@ -124,18 +136,21 @@ body {
   height: 28px;
   display: flex;
   align-items: center;
+  justify-content: center;
+  overflow: visible;
 }
 
 .logo-item img {
   width: auto;
   display: block;
+  transform: translate(var(--logo-shift-x, 0), var(--logo-shift-y, 0));
 }
 
-.logo-cohere      { height: 26px; }
-.logo-perplexity  { height: 74px; }
-.logo-spacex      { height: 14px; }
-.logo-openai      { height: 32px; }
-.logo-databricks  { height: 16px; }
+.logo-cohere      { height: 26px; --logo-shift-x: 0px; --logo-shift-y: 0px; }
+.logo-perplexity  { height: 74px; --logo-shift-x: -12px; --logo-shift-y: -1px; }
+.logo-spacex      { height: 14px; --logo-shift-x: 0px; --logo-shift-y: 1px; }
+.logo-openai      { height: 32px; --logo-shift-x: -4px; --logo-shift-y: -1px; }
+.logo-databricks  { height: 16px; --logo-shift-x: 0px; --logo-shift-y: 1px; }
 
 /* ===== Contact Footer ===== */
 .contact-footer {
@@ -166,10 +181,40 @@ body {
     padding: var(--space-sm) var(--space-md);
   }
 
+  .hero {
+    padding-top: var(--space-md);
+  }
+
+  .hero-logo {
+    height: 200px;
+    margin-bottom: -2.5rem;
+  }
+
+  .logo-row {
+    gap: 1.5rem;
+  }
 }
 
 @media (max-width: 480px) {
+  .hero {
+    padding-top: var(--space-sm);
+  }
+
+  .hero-logo {
+    height: 140px;
+    margin-bottom: -1.75rem;
+  }
+
+  .logo-row {
+    gap: 1rem 1.25rem;
+  }
+
+  .logo-item {
+    height: 22px;
+  }
+
   .logo-item img {
-    height: 20px;
+    height: 16px;
+    transform: none;
   }
 }
