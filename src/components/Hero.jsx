@@ -6,8 +6,10 @@ const Hero = () => (
   <section className="hero">
     <div className="hero-inner">
       <img src={starbridgeLogo} alt="Starbridge Global Partners" className="hero-logo" />
-      <h1 className="hero-headline">{content.hero.headline}</h1>
-      <p className="hero-subhead">{content.hero.subhead}</p>
+      <div className="hero-text">
+        <h1 className="hero-headline">{content.hero.headline}</h1>
+        <p className="hero-subhead">{content.hero.subhead}</p>
+      </div>
     </div>
   </section>
 );

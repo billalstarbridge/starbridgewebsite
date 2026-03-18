@@ -71,27 +71,26 @@ body {
   flex: 1;
   min-height: 0;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: center;
-  padding-top: var(--space-md);
 }
 
 .hero-inner {
-  max-width: 720px;
+  max-width: 1250px;
   width: 100%;
-  padding: 0 var(--space-md);
-  text-align: center;
+  padding: 0 var(--space-lg);
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
+  gap: 6rem;
 }
 
 .hero-logo {
-  height: 280px;
+  height: 440px;
   width: auto;
   display: block;
   mix-blend-mode: multiply;
-  margin-bottom: -3.5rem;
+  flex-shrink: 0;
 }
 
 .hero-headline {
@@ -104,11 +103,16 @@ body {
   margin-bottom: var(--space-md);
 }
 
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
 .hero-subhead {
   font-size: 1.125rem;
   line-height: 1.75;
   color: var(--color-text-muted);
-  max-width: 600px;
 }
 
 /* ===== Investments ===== */
@@ -181,13 +185,20 @@ body {
     padding: var(--space-sm) var(--space-md);
   }
 
-  .hero {
-    padding-top: var(--space-md);
+  .hero-inner {
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+    padding: 0 var(--space-md);
+    gap: var(--space-md);
   }
 
   .hero-logo {
-    height: 200px;
-    margin-bottom: -2.5rem;
+    height: 160px;
+  }
+
+  .hero-subhead {
+    max-width: 100%;
   }
 
   .logo-row {
@@ -196,13 +207,8 @@ body {
 }
 
 @media (max-width: 480px) {
-  .hero {
-    padding-top: var(--space-sm);
-  }
-
   .hero-logo {
-    height: 140px;
-    margin-bottom: -1.75rem;
+    height: 120px;
   }
 
   .logo-row {
