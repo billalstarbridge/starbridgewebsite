@@ -9,6 +9,12 @@
   --space-lg:  4rem;
 }
 
+/* ===== Animations ===== */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
 /* ===== Reset ===== */
 *, *::before, *::after {
   margin: 0;
@@ -42,6 +48,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: flex-end;
+  animation: fade-in 1s ease both;
 }
 
 .nav-logo {
@@ -91,6 +98,12 @@ body {
   display: block;
   mix-blend-mode: multiply;
   flex-shrink: 0;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.hero-logo--loaded {
+  opacity: 1;
 }
 
 .hero-headline {
@@ -107,6 +120,7 @@ body {
   display: flex;
   flex-direction: column;
   min-width: 0;
+  animation: fade-in 1s ease both;
 }
 
 .hero-subhead {
@@ -121,6 +135,7 @@ body {
   padding: 0 var(--space-md) var(--space-md);
   display: flex;
   justify-content: center;
+  animation: fade-in 1s ease both;
 }
 
 .logo-row {
@@ -161,6 +176,7 @@ body {
   flex-shrink: 0;
   text-align: center;
   padding-bottom: var(--space-md);
+  animation: fade-in 1s ease both;
 }
 
 .contact-locations {
