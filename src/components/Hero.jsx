@@ -7,11 +7,11 @@ const Hero = () => {
 
   return (
     <section className="hero">
-      <div className="hero-inner">
+      <div className={`hero-inner${logoLoaded ? ' hero-inner--loaded' : ''}`}>
         <img
           src={starbridgeLogo}
           alt="Starbridge Global Partners"
-          className={`hero-logo${logoLoaded ? ' hero-logo--loaded' : ''}`}
+          className="hero-logo"
           onLoad={() => setLogoLoaded(true)}
         />
         <div className="hero-text">

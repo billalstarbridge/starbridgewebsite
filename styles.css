@@ -24,7 +24,7 @@
 
 html, body {
   height: 100%;
-  overflow: hidden;
+  overflow: auto;
 }
 
 body {
@@ -89,12 +89,12 @@ body {
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 6rem;
+  gap: clamp(3rem, 5vw, 6rem);
 }
 
 .hero-logo {
-  height: 440px;
-  width: auto;
+  height: clamp(280px, 30vw, 440px);
+  aspect-ratio: 2026 / 2036;
   display: block;
   mix-blend-mode: multiply;
   flex-shrink: 0;
@@ -102,7 +102,7 @@ body {
   transition: opacity 1s ease;
 }
 
-.hero-logo--loaded {
+.hero-inner--loaded .hero-logo {
   opacity: 1;
 }
 
@@ -120,7 +120,12 @@ body {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  animation: fade-in 1s ease both;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.hero-inner--loaded .hero-text {
+  opacity: 1;
 }
 
 .hero-subhead {
@@ -186,6 +191,8 @@ body {
 }
 
 /* ===== Responsive ===== */
+
+/* Portrait mobile – stack, fully fluid */
 @media (max-width: 768px) {
   html, body {
     height: auto;
@@ -198,45 +205,160 @@ body {
   }
 
   .nav {
-    padding: var(--space-sm) var(--space-md);
+    padding: clamp(0.5rem, 2vw, 1rem) clamp(1rem, 4vw, 2rem);
+  }
+
+  .nav-email {
+    font-size: clamp(0.7rem, 1.8vw, 0.8125rem);
   }
 
   .hero-inner {
     flex-direction: column;
-    text-align: center;
     align-items: center;
-    padding: 0 var(--space-md);
-    gap: var(--space-md);
+    gap: clamp(0.75rem, 3vw, 1.5rem);
+    padding: 0 clamp(1.25rem, 6vw, 4rem);
   }
 
   .hero-logo {
-    height: 160px;
+    height: clamp(100px, 26vw, 200px);
+  }
+
+  .hero-text {
+    width: 100%;
+  }
+
+  .hero-headline {
+    font-size: clamp(1.1rem, 3.8vw, 1.75rem);
+    margin-bottom: clamp(0.4rem, 1.5vw, 0.75rem);
   }
 
   .hero-subhead {
-    max-width: 100%;
+    font-size: clamp(0.75rem, 2.2vw, 0.9rem);
+    line-height: 1.6;
+  }
+
+  .investments {
+    padding: 0 var(--space-sm) var(--space-sm);
   }
 
   .logo-row {
-    gap: 1.5rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .hero-logo {
-    height: 120px;
-  }
-
-  .logo-row {
-    gap: 1rem 1.25rem;
+    gap: clamp(0.75rem, 3vw, 1.5rem);
   }
 
   .logo-item {
-    height: 22px;
+    height: clamp(16px, 4vw, 28px);
   }
 
   .logo-item img {
-    height: 16px;
+    transform: none;
+  }
+
+  .logo-cohere     { height: clamp(14px, 3.5vw, 26px); }
+  .logo-perplexity { height: clamp(34px, 9vw, 60px); }
+  .logo-spacex     { height: clamp(10px, 2vw, 14px); }
+  .logo-openai     { height: clamp(16px, 4.5vw, 32px); }
+  .logo-databricks { height: clamp(10px, 2.5vw, 16px); }
+
+  .contact-locations {
+    font-size: clamp(0.65rem, 1.8vw, 0.8125rem);
+  }
+}
+
+/* Landscape mobile – mimic desktop: single-screen, balanced logo + text */
+@media (max-height: 500px) and (orientation: landscape) {
+  html, body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  #root {
+    height: 100%;
+    min-height: 0;
+  }
+
+  .nav {
+    padding: 0.4rem 1.5rem;
+  }
+
+  .nav-email {
+    font-size: 0.7rem;
+  }
+
+  .hero {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .hero-inner {
+    max-width: 900px;
+    gap: 3rem;
+    padding: 0 2rem;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .hero-logo {
+    height: 55%;
+    max-height: 180px;
+    min-height: 100px;
+  }
+
+  .hero-headline {
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    margin-bottom: 0.4rem;
+  }
+
+  .hero-subhead {
+    font-size: clamp(0.7rem, 1.5vw, 0.85rem);
+    line-height: 1.55;
+  }
+
+  .investments {
+    padding: 0 var(--space-sm) 0.35rem;
+  }
+
+  .logo-row {
+    gap: 1rem 1.5rem;
+  }
+
+  .logo-item {
+    height: 18px;
+  }
+
+  .contact-footer {
+    padding-bottom: 0.35rem;
+  }
+
+  .contact-locations {
+    font-size: 0.65rem;
+  }
+}
+
+/* Landscape on very small phones (iPhone SE etc.) */
+@media (max-height: 380px) and (orientation: landscape) {
+  .hero-inner {
+    gap: 2rem;
+  }
+
+  .hero-logo {
+    max-height: 130px;
+  }
+
+  .hero-headline {
+    font-size: 1rem;
+  }
+
+  .hero-subhead {
+    font-size: 0.7rem;
+    line-height: 1.5;
+  }
+
+  .logo-item {
+    height: 14px;
+  }
+
+  .logo-item img {
+    height: 12px;
     transform: none;
   }
 }
